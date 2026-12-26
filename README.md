@@ -16,6 +16,12 @@ Four classification models, one per team member, that predict whether a person i
 
 `healthcare-dataset.csv` is the public [stroke prediction dataset](https://www.kaggle.com/code/a7medev/stroke-prediction-gdsc-final-project/input?select=healthcare-dataset-stroke-data.csv) from Kaggle, with 5,110 records. Its fields include age, gender, hypertension, heart disease, average glucose level, BMI, work type and smoking status.
 
+Older people account for most of the stroke cases in the data. Stroke cases also have a second, smaller group with high glucose levels.
+
+| Age | Average glucose level |
+|---|---|
+| ![Density of stroke and non-stroke records by age](docs/images/stroke-by-age.png) | ![Density of stroke and non-stroke records by average glucose level](docs/images/stroke-by-glucose.png) |
+
 ## Method
 
 1. Explore the data with charts.
@@ -34,6 +40,17 @@ Taken from the saved notebook outputs:
 | Support vector machine | `Support_Vector_Machine.ipynb` | 0.90 | 0.86 | 0.94 |
 | Gradient boosting | `Gradient_Boosting_Classifier-2.ipynb` | 0.87 | 0.84 | 0.91 |
 | Logistic regression | `Logistic_Regression.ipynb` | 0.82 | 0.81 | 0.85 |
+
+Random forest results on the 2,916 test records:
+
+| | Predicted no stroke | Predicted stroke |
+|---|---:|---:|
+| **No stroke** | 1,374 | 101 |
+| **Stroke** | 53 | 1,388 |
+
+![Random forest confusion matrix from the notebook](docs/images/random-forest-confusion-matrix.png)
+
+The axis titles in the notebook image are swapped: its rows are the actual values and its columns are the predictions, as in the table above.
 
 **How to read these scores:** the data was balanced before it was split, so the test set also contains synthetic records. Expect lower scores on real, unbalanced data. A fairer test would split first and balance only the training set.
 
