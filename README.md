@@ -12,6 +12,12 @@ Four classification models, one per team member, that predict whether a person i
 
 > For learning only. This is not a medical tool.
 
+## Features
+
+- Four models trained on the same public dataset, so their results can be compared
+- Class balancing for rare stroke cases
+- Accuracy, precision, recall and confusion matrices, with saved HTML copies of the notebooks
+
 ## Dataset
 
 `healthcare-dataset.csv` is the public [stroke prediction dataset](https://www.kaggle.com/code/a7medev/stroke-prediction-gdsc-final-project/input?select=healthcare-dataset-stroke-data.csv) from Kaggle, with 5,110 records. Its fields include age, gender, hypertension, heart disease, average glucose level, BMI, work type and smoking status.
@@ -54,9 +60,19 @@ The axis titles in the notebook image are swapped: its rows are the actual value
 
 **How to read these scores:** the data was balanced before it was split, so the test set also contains synthetic records. Expect lower scores on real, unbalanced data. A fairer test would split first and balance only the training set.
 
+## Tech stack
+
+Python · Jupyter · pandas · scikit-learn · imbalanced-learn · XGBoost · Matplotlib · seaborn
+
 ## Project structure
 
-Each member has a folder with their notebook, an HTML copy of it and screenshots of the results. The dataset is in the main folder.
+```text
+random-forest/           Notebook, HTML copy and result screenshots
+support-vector-machine/
+gradient-boosting/
+logistic-regression/
+healthcare-dataset.csv   Dataset
+```
 
 ## Getting started
 
